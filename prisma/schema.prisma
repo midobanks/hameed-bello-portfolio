@@ -1,0 +1,125 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Profile {
+  id        String   @id @default(cuid())
+  name      String
+  tagline   String
+  role      String
+  location  String
+  email     String
+  phone     String
+  calendly  String
+  cvUrl     String
+  linkedin  String
+  medium    String
+  bio       String[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model CaseStudy {
+  id        String             @id @default(cuid())
+  slug      String             @unique
+  index     String
+  title     String
+  tagline   String
+  industry  String
+  type      String
+  company   String
+  role      String
+  tools     String[]
+  year      String
+  duration  String
+  impact    String
+  summary   String
+  featured  Boolean            @default(false)
+  accent    Boolean            @default(false)
+  hasDetail Boolean            @default(false)
+  href      String?
+  hrefLabel String?
+  cover     String?
+  sortOrder Int                @default(0)
+  sections  CaseStudySection[]
+  createdAt DateTime           @default(now())
+  updatedAt DateTime           @updatedAt
+}
+
+model CaseStudySection {
+  id          String   @id @default(cuid())
+  caseStudyId String
+  caseStudy   CaseStudy @relation(fields: [caseStudyId], references: [id], onDelete: Cascade)
+  heading     String
+  paragraphs  String[]
+  bullets     String[]
+  metricValue String?
+  metricLabel String?
+  sortOrder   Int      @default(0)
+}
+
+model Service {
+  id          String   @id @default(cuid())
+  index       String
+  title       String
+  description String
+  points      String[]
+  sortOrder   Int      @default(0)
+}
+
+model TimelineEntry {
+  id          String   @id @default(cuid())
+  role        String
+  company     String
+  period      String
+  location    String
+  description String
+  highlights  String[]
+  sortOrder   Int      @default(0)
+}
+
+model Project {
+  id        String @id @default(cuid())
+  title     String
+  tagline   String
+  href      String?
+  hrefLabel String?
+  kind      String
+  sortOrder Int    @default(0)
+}
+
+model Metric {
+  id        String @id @default(cuid())
+  value     String
+  label     String
+  sortOrder Int    @default(0)
+}
+
+model Skill {
+  id   String @id @default(cuid())
+  name String @unique
+}
+
+model Certification {
+  id   String @id @default(cuid())
+  name String
+}
+
+model Education {
+  id     String  @id @default(cuid())
+  degree String
+  school String
+  year   String?
+}
+
+model ContactMessage {
+  id        String   @id @default(cuid())
+  name      String
+  email     String
+  message   String
+  createdAt DateTime @default(now())
+}
