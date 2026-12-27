@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
-import { WorkGrid } from "@/components/WorkGrid";
+import type { CSSProperties } from "react";
+import Link from "next/link";
 import { getCaseStudies } from "@/lib/repository";
+import { Button } from "@/components/site/Button";
+import { Reveal } from "@/components/site/Reveal";
+import { WorkIndex } from "@/components/site/WorkIndex";
 
 export const revalidate = 60;
 
@@ -15,24 +19,47 @@ export default async function WorkPage() {
 
   return (
     <>
-      <section className="px-5 pb-10 pt-16 sm:px-6 md:pt-24">
-        <div className="mx-auto max-w-[1200px]">
-          <span className="inline-flex rounded-[12px] bg-ember px-2 py-0.5 text-[12px] font-medium text-snow">
-            Work
-          </span>
-          <h1 className="text-heading-lg mt-4 text-ink md:max-w-3xl">
-            Selected work across fintech, logistics &amp; AI
-          </h1>
-          <p className="mt-5 max-w-2xl text-body-lg text-fog">
-            PRDs, UX audits, teardowns and 0→1 product builds — each one
-            measured by the outcome it shipped, not the output it produced.
-          </p>
+      <section className="page-top">
+        <div className="wrap page-intro">
+          <Reveal>
+            <nav className="crumbs" aria-label="Breadcrumb">
+              <Link href="/">Home</Link>
+              <i aria-hidden="true">/</i>
+              <span>Work</span>
+            </nav>
+          </Reveal>
+          <Reveal delay={0.04}>
+            <span className="eyebrow">
+              <span
+                className="dot"
+                style={{ "--d": "#00ABFA" } as CSSProperties}
+              />
+              Selected work
+            </span>
+          </Reveal>
+          <Reveal delay={0.08}>
+            <h1 className="page-title">
+              Work that moved a number, a flow or a team forward.
+            </h1>
+          </Reveal>
+          <Reveal delay={0.12}>
+            <p className="page-sub">
+              PRDs, UX audits, teardowns and 0→1 product builds — each one
+              measured by the outcome it created, not the output it produced.
+            </p>
+          </Reveal>
+          <Reveal delay={0.16} className="page-actions">
+            <Button href="/contact">Start a conversation</Button>
+            <Button href="/about" variant="ghost">
+              More about me
+            </Button>
+          </Reveal>
         </div>
       </section>
 
-      <section className="px-5 pb-10 sm:px-6">
-        <div className="mx-auto max-w-[1200px]">
-          <WorkGrid studies={studies} />
+      <section className="work-sec">
+        <div className="wrap">
+          <WorkIndex studies={studies} />
         </div>
       </section>
     </>

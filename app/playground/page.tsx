@@ -1,18 +1,28 @@
 import type { Metadata } from "next";
+import type { CSSProperties } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { getProfile, getProjects } from "@/lib/repository";
-import { Reveal } from "@/components/Reveal";
-import { PillButton } from "@/components/PillButton";
-import { ArrowIcon } from "@/components/ArrowIcon";
+import { Button } from "@/components/site/Button";
+import { Icon } from "@/components/site/Icon";
+import { Reveal } from "@/components/site/Reveal";
 
 export const revalidate = 60;
 
 export const metadata: Metadata = {
   title: "Playground",
   description:
-    "Writing on Medium plus side projects — ZakahNisab, SortingHero, KinderVest and more experiments.",
+    "Writing on Medium plus side projects — ZakahNisab, SortingHero, KinderVest and experiments in product, design and AI.",
 };
+
+const projectThumbs: Record<string, string> = {
+  ZakahNisab: "/images/projects/zakahnisab.png",
+  SortingHero: "/images/projects/sortinghero.png",
+  KinderVest: "/images/projects/kindervest.png",
+  "Shift-Planning Tool": "/images/projects/shiftplan.png",
+};
+
+const fallbackThumb = "/images/projects/zakahnisab.png";
 
 export default async function PlaygroundPage() {
   const [projects, profile] = await Promise.all([
@@ -20,146 +30,181 @@ export default async function PlaygroundPage() {
     getProfile(),
   ]);
   const { side, articles } = projects;
-  const projectThumbs = [
-    "/images/projects/zakahnisab.png",
-    "/images/projects/sortinghero.png",
-    "/images/projects/kindervest.png",
-    "/images/projects/shiftplan.png",
-  ];
 
   return (
     <>
-      <section className="px-5 pb-10 pt-16 sm:px-6 md:pt-24">
-        <div className="mx-auto max-w-[1200px]">
+      <section className="page-top">
+        <div className="wrap page-intro">
           <Reveal>
-            <span className="inline-flex rounded-[12px] bg-ember px-2 py-0.5 text-[12px] font-medium text-snow">
+            <nav className="crumbs" aria-label="Breadcrumb">
+              <Link href="/">Home</Link>
+              <i aria-hidden="true">/</i>
+              <span>Playground</span>
+            </nav>
+          </Reveal>
+          <Reveal delay={0.04}>
+            <span className="eyebrow">
+              <span
+                className="dot"
+                style={{ "--d": "#98DB13" } as CSSProperties}
+              />
               Playground
             </span>
-            <h1 className="text-heading-lg mt-4 text-ink">
-              Writing &amp; side projects
+          </Reveal>
+          <Reveal delay={0.08}>
+            <h1 className="page-title">
+              Ideas I couldn&apos;t leave alone.
             </h1>
-            <p className="mt-5 max-w-2xl text-body-lg text-fog">
-              Ideas, experiments and long-form thinking. Some of this becomes
-              products; some of it becomes better questions.
+          </Reveal>
+          <Reveal delay={0.12}>
+            <p className="page-sub">
+              Side projects and long-form thinking — some of this becomes
+              products, and some of it becomes better questions.
             </p>
+          </Reveal>
+          <Reveal delay={0.16} className="page-actions">
+            <Button href={profile.medium} external>
+              Read on Medium
+            </Button>
           </Reveal>
         </div>
       </section>
 
-      <section className="px-5 py-10 sm:px-6">
-        <div className="mx-auto max-w-[1200px]">
-          <Reveal>
-            <p className="text-caption font-medium text-fog">Side projects</p>
+      <section className="wrap pg-page">
+        <div className="sec-head center-y">
+          <Reveal className="eyebrow-block">
+            <span className="eyebrow">
+              <span
+                className="dot"
+                style={{ "--d": "#0C64DF" } as CSSProperties}
+              />
+              Side projects
+            </span>
+            <h2 className="h32">
+              Built out of <span className="fade">curiosity.</span>
+            </h2>
           </Reveal>
-          <div className="mt-6 grid gap-5 md:grid-cols-2">
-            {side.map((project, i) => (
+          <Reveal delay={0.08} className="head-r">
+            <p className="body16">
+              Decks, PRDs and tools that started as questions — about
+              recycling, financial literacy, operations and how AI changes the
+              way products get made.
+            </p>
+          </Reveal>
+        </div>
+
+        <div className="proj-grid">
+          {side.map((project, i) => {
+            const thumb = projectThumbs[project.title] ?? fallbackThumb;
+            const isInternal = !project.href && project.title === "ZakahNisab";
+            const isExternal = Boolean(project.href);
+
+            const inner = (
+              <>
+                <div className="proj-img">
+                  <Image
+                    src={thumb}
+                    alt={`${project.title} thumbnail`}
+                    fill
+                    sizes="(max-width: 767px) 100vw, 540px"
+                  />
+                </div>
+                <div className="proj-body">
+                  <h3>{project.title}</h3>
+                  <p>{project.tagline}</p>
+                  <span
+                    className={`proj-link ${isInternal || isExternal ? "" : "flat"}`}
+                  >
+                    {isInternal
+                      ? "Read the case study"
+                      : isExternal
+                        ? project.hrefLabel ?? "Open project"
+                        : "Internal exploration"}
+                    <Icon
+                      name={
+                        isInternal
+                          ? "arrow-right"
+                          : isExternal
+                            ? "arrow-up-right"
+                            : "eye"
+                      }
+                    />
+                  </span>
+                </div>
+              </>
+            );
+
+            return (
               <Reveal key={project.title} delay={0.05 * (i % 2)}>
-                {project.href ? (
+                {isInternal ? (
+                  <Link href="/work/zakahnisab" className="proj">
+                    {inner}
+                  </Link>
+                ) : isExternal ? (
                   <a
                     href={project.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group flex h-full flex-col overflow-hidden rounded-[36px] border border-cloud bg-snow transition-colors hover:border-iron"
+                    className="proj"
                   >
-                    <div className="relative aspect-[16/10] overflow-hidden">
-                      <Image
-                        src={projectThumbs[i] ?? projectThumbs[0]}
-                        alt=""
-                        fill
-                        sizes="(min-width: 640px) 50vw, 100vw"
-                        className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-                      />
-                    </div>
-                    <div className="flex flex-1 flex-col p-7">
-                      <h2 className="text-subheading text-ink">{project.title}</h2>
-                      <p className="mt-2 max-w-md text-[15px] leading-[1.6] text-fog">
-                        {project.tagline}
-                      </p>
-                      <div className="mt-auto flex items-center justify-between pt-6">
-                        <span className="rounded-[12px] bg-paper px-2 py-0.5 text-[13px] text-iron">
-                          {project.hrefLabel}
-                        </span>
-                        <ArrowIcon className="h-4 w-4 text-ink transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
-                      </div>
-                    </div>
+                    {inner}
                   </a>
                 ) : (
-                  <Link
-                    href="/work/zakahnisab"
-                    className="group flex h-full flex-col overflow-hidden rounded-[36px] bg-ink transition-colors hover:bg-graphite"
-                  >
-                    <div className="relative aspect-[16/10] overflow-hidden">
-                      <Image
-                        src={projectThumbs[i] ?? projectThumbs[0]}
-                        alt=""
-                        fill
-                        sizes="(min-width: 640px) 50vw, 100vw"
-                        className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-                      />
-                    </div>
-                    <div className="flex flex-1 flex-col p-7">
-                      <span className="inline-flex w-fit rounded-[12px] bg-ember px-2 py-0.5 text-[12px] font-medium text-snow">
-                        Flagship · 0→1
-                      </span>
-                      <h2 className="text-subheading mt-4 text-snow">
-                        {project.title}
-                      </h2>
-                      <p className="mt-2 max-w-md text-[15px] leading-[1.6] text-white/70">
-                        {project.tagline}
-                      </p>
-                      <div className="mt-auto flex items-center justify-between pt-6">
-                        <span className="rounded-[12px] bg-white/10 px-2 py-0.5 text-[13px] text-white/70">
-                          Case study
-                        </span>
-                        <ArrowIcon className="h-4 w-4 text-snow transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
-                      </div>
-                    </div>
-                  </Link>
+                  <div className="proj">{inner}</div>
                 )}
               </Reveal>
-            ))}
-          </div>
+            );
+          })}
         </div>
       </section>
 
-      <section className="px-5 py-20 sm:px-6">
-        <div className="mx-auto max-w-[1200px]">
-          <Reveal>
-            <div className="flex flex-wrap items-end justify-between gap-6">
-              <div>
-                <p className="text-caption font-medium text-fog">Writing</p>
-                <h2 className="text-heading-lg mt-4 text-ink">On Medium</h2>
-              </div>
-              <PillButton href={profile.medium} variant="neutral" external>
-                Visit my Medium
-              </PillButton>
-            </div>
+      <section className="wrap writing-sec">
+        <div className="sec-head center-y">
+          <Reveal className="eyebrow-block">
+            <span className="eyebrow">
+              <span
+                className="dot"
+                style={{ "--d": "#FA00DD" } as CSSProperties}
+              />
+              Writing
+            </span>
+            <h2 className="h32">
+              Thinking out loud <span className="fade">on Medium.</span>
+            </h2>
           </Reveal>
+          <Reveal delay={0.08} className="head-r">
+            <p className="body16">
+              Case studies, teardowns and PRD walkthroughs — the reasoning
+              behind decisions, written down so the thinking can be reused.
+            </p>
+            <Button href={profile.medium} variant="ghost" small external>
+              Visit my Medium
+            </Button>
+          </Reveal>
+        </div>
 
-          <div className="mt-8 overflow-hidden rounded-[36px] border border-cloud bg-snow">
-            {articles.map((article, i) => (
-              <Reveal key={article.title} delay={0.03 * i}>
-                <a
-                  href={article.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={`group flex flex-col gap-2 px-7 py-7 transition-colors hover:bg-paper md:flex-row md:items-center md:justify-between ${
-                    i > 0 ? "border-t border-cloud" : ""
-                  }`}
-                >
-                  <div className="max-w-2xl">
-                    <h3 className="text-subheading text-ink transition-colors group-hover:text-graphite">
-                      {article.title}
-                    </h3>
-                    <p className="mt-2 text-[13px] font-medium text-fog">
-                      {article.tagline}
-                    </p>
-                  </div>
-                  <ArrowIcon className="h-5 w-5 shrink-0 text-ink transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
-                </a>
-              </Reveal>
-            ))}
-          </div>
+        <div className="wlist">
+          {articles.map((article, i) => (
+            <Reveal key={article.title} delay={0.03 * i}>
+              <a
+                href={article.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="wrow"
+              >
+                <span className="wrow-n">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <div>
+                  <h3>{article.title}</h3>
+                  <small>{article.tagline}</small>
+                </div>
+                <span className="wrow-go" aria-hidden="true">
+                  <Icon name="arrow-up-right" />
+                </span>
+              </a>
+            </Reveal>
+          ))}
         </div>
       </section>
     </>

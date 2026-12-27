@@ -1,14 +1,13 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type CSSProperties } from "react";
+import { Icon } from "@/components/site/Icon";
 
 export function ContactForm({ email }: { email: string }) {
   const [name, setName] = useState("");
   const [emailFrom, setEmailFrom] = useState("");
   const [message, setMessage] = useState("");
-  const [status, setStatus] = useState<"idle" | "sending" | "done" | "error">(
-    "idle",
-  );
+  const [status, setStatus] = useState<"idle" | "sending" | "done" | "error">("idle");
   const [error, setError] = useState("");
 
   async function handleSubmit(e: React.FormEvent) {
@@ -53,12 +52,17 @@ export function ContactForm({ email }: { email: string }) {
 
   if (status === "done") {
     return (
-      <div className="rounded-[36px] bg-slate p-8">
-        <span className="inline-flex rounded-[12px] bg-ember px-2 py-0.5 text-[12px] font-medium text-snow">
+      <div className="form-done">
+        <span className="eyebrow">
+          <span
+            className="dot"
+            style={{ "--d": "#22c55e" } as CSSProperties}
+            aria-hidden="true"
+          />
           Sent
         </span>
-        <p className="text-heading-sm mt-4 text-snow">Message sent.</p>
-        <p className="mt-3 max-w-md text-[15px] leading-[1.6] text-white/70">
+        <h3>Message sent.</h3>
+        <p>
           Thanks, {name || "friend"} — I&apos;ll get back to you as soon as I
           can.
         </p>
@@ -66,70 +70,77 @@ export function ContactForm({ email }: { email: string }) {
     );
   }
 
-  const inputClasses =
-    "mt-2 w-full rounded-[14px] border border-cloud bg-snow px-4 py-3 text-[15px] text-graphite outline-none transition-colors placeholder:text-ash focus:border-iron";
-
   return (
-    <form onSubmit={handleSubmit} className="space-y-5">
-      <div className="grid gap-5 sm:grid-cols-2">
-        <div>
-          <label htmlFor="name" className="text-caption font-medium text-fog">
-            Your name
-          </label>
+    <form onSubmit={handleSubmit} className="form">
+      <div className="form-row">
+        <div className="field">
+          <label htmlFor="name">Your name</label>
           <input
             id="name"
+            name="name"
             type="text"
             required
+            autoComplete="name"
             value={name}
             onChange={(e) => setName(e.target.value)}
-            className={inputClasses}
             placeholder="Jane Doe"
           />
         </div>
-        <div>
-          <label htmlFor="email" className="text-caption font-medium text-fog">
-            Your email
-          </label>
+        <div className="field">
+          <label htmlFor="email">Your email</label>
           <input
             id="email"
+            name="email"
             type="email"
             required
+            autoComplete="email"
             value={emailFrom}
             onChange={(e) => setEmailFrom(e.target.value)}
-            className={inputClasses}
             placeholder="jane@company.com"
           />
         </div>
       </div>
 
-      <div>
-        <label htmlFor="message" className="text-caption font-medium text-fog">
-          Message
-        </label>
+      <div className="field">
+        <label htmlFor="message">Message</label>
         <textarea
           id="message"
+          name="message"
           required
           rows={6}
           value={message}
           onChange={(e) => setMessage(e.target.value)}
-          className={`${inputClasses} resize-y leading-[1.6]`}
           placeholder="Tell me about your product or challenge..."
         />
       </div>
 
-      {status === "error" && error && (
-        <p className="rounded-[14px] border border-cloud bg-paper px-4 py-3 text-[14px] text-iron">
+      {status === "error" && error ? (
+        <p className="form-err" role="alert">
           {error}
         </p>
-      )}
+      ) : null}
 
-      <button
-        type="submit"
-        disabled={status === "sending"}
-        className="inline-flex items-center justify-center gap-2 rounded-[14px] bg-ink px-4 py-3 text-[14px] text-snow shadow-subtle transition-colors hover:bg-graphite disabled:opacity-60"
-      >
-        {status === "sending" ? "Sending..." : "Send message"}
-      </button>
+      <div className="form-actions">
+        <button
+          type="submit"
+          disabled={status === "sending"}
+          className="btn"
+        >
+          <span className="btn-t">
+            {status === "sending" ? "Sending..." : "Send message"}
+          </span>
+          <span className="arr-w" aria-hidden="true">
+            <Icon name="arrow-right" className="arr" />
+            <Icon name="arrow-right" className="arr arr-b" />
+          </span>
+        </button>
+        <span className="form-note">
+          Prefer email?{" "}
+          <a className="u" href={`mailto:${email}`}>
+            {email}
+          </a>
+        </span>
+      </div>
     </form>
   );
 }

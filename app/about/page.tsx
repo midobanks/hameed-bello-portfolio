@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
+import type { CSSProperties } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import {
   getCertifications,
   getEducation,
@@ -7,16 +9,32 @@ import {
   getSkills,
   getTimeline,
 } from "@/lib/repository";
-import { Reveal } from "@/components/Reveal";
-import { PillButton } from "@/components/PillButton";
+import { aboutCare, aboutFacts } from "@/lib/site";
+import { Button } from "@/components/site/Button";
+import { Reveal } from "@/components/site/Reveal";
 
 export const revalidate = 60;
 
 export const metadata: Metadata = {
   title: "About",
   description:
-    "Hameed Bello is a Product Manager and Designer based in Germany — AI-native building, fintech, logistics and 0→1 product development.",
+    "Hameed Bello is a Product Manager and Designer based in Hannover, Germany — turning operational complexity into shipped products with strategy, UX and an AI-native build workflow.",
 };
+
+const gallery = [
+  {
+    src: "/images/about/pics-2.png",
+    alt: "Hameed Bello editorial portrait 2",
+  },
+  {
+    src: "/images/about/pics-3.png",
+    alt: "Hameed Bello editorial portrait 3",
+  },
+  {
+    src: "/images/about/pics-4.png",
+    alt: "Hameed Bello editorial portrait 4",
+  },
+];
 
 export default async function AboutPage() {
   const [timeline, skills, certifications, education, profile] =
@@ -30,86 +48,158 @@ export default async function AboutPage() {
 
   return (
     <>
-      {/* Header */}
-      <section className="px-5 pb-10 pt-16 sm:px-6 md:pt-24">
-        <div className="mx-auto max-w-[1200px]">
+      <section className="ab">
+        <div className="wrap ab-hero">
           <Reveal>
-            <span className="inline-flex rounded-[12px] bg-ember px-2 py-0.5 text-[12px] font-medium text-snow">
-              About
+            <nav className="crumbs" aria-label="Breadcrumb">
+              <Link href="/">Home</Link>
+              <i aria-hidden="true">/</i>
+              <span>About</span>
+            </nav>
+          </Reveal>
+          <Reveal delay={0.04}>
+            <span className="eyebrow">
+              <span
+                className="dot"
+                style={{ "--d": "#FA0000" } as CSSProperties}
+              />
+              About Hameed
             </span>
-            <h1 className="text-heading-lg mt-5 text-ink md:max-w-3xl">
-              A product manager and designer delivering value with strategic
-              design thinking
+          </Reveal>
+          <Reveal delay={0.08}>
+            <h1 className="ab-h">
+              A product mind, a designer&apos;s eye and a builder&apos;s hands.
             </h1>
           </Reveal>
+          <Reveal delay={0.12}>
+            <p className="ab-sub">
+              I&apos;m {profile.name}, a {profile.role} in {profile.location}. I
+              turn complex operational problems into products people actually
+              use — and build the next ones myself with an AI-native workflow.
+            </p>
+          </Reveal>
+          <Reveal delay={0.16} className="page-actions">
+            <Button href={profile.calendly} external>
+              Book a 30-min call
+            </Button>
+            <Button href="/work" variant="ghost">
+              See selected work
+            </Button>
+          </Reveal>
         </div>
-      </section>
 
-      {/* Portrait + bio */}
-      <section className="px-5 py-10 sm:px-6">
-        <div className="mx-auto grid max-w-[1200px] items-center gap-12 md:grid-cols-2">
-          <Reveal>
-            <div className="overflow-hidden rounded-[36px] border border-cloud bg-snow p-3">
-              <div className="relative aspect-[3/4] overflow-hidden rounded-[28px]">
+        <div className="wrap ab-me">
+          <div className="me-grid">
+            <Reveal>
+              <div className="me-photo">
                 <Image
                   src="/images/about/pics-1.webp"
                   alt="Portrait of Hameed Bello"
                   fill
                   priority
-                  className="object-cover"
+                  sizes="(max-width: 1000px) 520px, 440px"
                 />
               </div>
-            </div>
-          </Reveal>
+            </Reveal>
 
-          <Reveal delay={0.1}>
-            <div>
-              {profile.bio.map((paragraph, i) => (
-                <p
-                  key={paragraph}
-                  className={`text-body-lg text-graphite ${
-                    i === 0 ? "" : "mt-6"
-                  }`}
-                >
+            <Reveal delay={0.08} className="me-copy">
+              {profile.bio.map((paragraph) => (
+                <p key={paragraph} className="bio-p">
                   {paragraph}
                 </p>
               ))}
-              <p className="text-body-lg mt-6 text-fog">
+              <p className="bio-p">
                 I built ZakahNisab 0→1 with an AI-native workflow, taught UX at
-                ReDI School, and have walked the floor at Amazon, DHL and
-                Picnic — so the operational reality of a product is never
-                abstract to me.
+                ReDI School, and have walked the floor at Amazon, DHL and Picnic
+                — so the operational reality of a product is never abstract to
+                me.
               </p>
-              <div className="mt-8 flex flex-wrap gap-3">
-                <PillButton href={profile.cvUrl} external>
-                  View CV
-                </PillButton>
-                <PillButton href={profile.linkedin} variant="ghost" external>
+
+              <div className="me-actions">
+                <Button href={profile.cvUrl} external>
+                  View my CV
+                </Button>
+                <Button href={profile.linkedin} variant="ghost" external>
                   LinkedIn
-                </PillButton>
+                </Button>
               </div>
-            </div>
-          </Reveal>
+
+              <dl className="me-facts">
+                {aboutFacts.map((fact) => (
+                  <div key={fact.k} className="fact">
+                    <dt>{fact.k}</dt>
+                    <dd>{fact.v}</dd>
+                  </div>
+                ))}
+              </dl>
+            </Reveal>
+          </div>
         </div>
       </section>
 
-      {/* Editorial gallery */}
-      <section className="px-5 py-10 sm:px-6">
-        <div className="mx-auto max-w-[1200px]">
-          <Reveal>
-            <p className="text-caption font-medium text-fog">Gallery</p>
+      <section className="ab-gallery wrap" aria-label="Editorial gallery">
+        {gallery.map((shot, i) => (
+          <Reveal
+            key={shot.src}
+            as="figure"
+            className="ag-item"
+            delay={0.06 * i}
+          >
+            <Image
+              src={shot.src}
+              alt={shot.alt}
+              fill
+              sizes="(max-width: 767px) 50vw, 33vw"
+            />
           </Reveal>
-          <div className="mt-6 grid gap-5 sm:grid-cols-3">
-            {["pics-2", "pics-3", "pics-4"].map((pic, i) => (
-              <Reveal key={pic} delay={0.06 * i}>
-                <div className="overflow-hidden rounded-[36px] border border-cloud bg-snow p-3">
-                  <div className="relative aspect-[4/5] overflow-hidden rounded-[28px]">
-                    <Image
-                      src={`/images/about/${pic}.png`}
-                      alt={`Hameed Bello editorial photo ${i + 2}`}
-                      fill
-                      className="object-cover"
-                    />
+        ))}
+      </section>
+
+      <section className="exp-sec">
+        <div className="wrap">
+          <div className="sec-head center-y">
+            <Reveal className="eyebrow-block">
+              <span className="eyebrow">
+                <span
+                  className="dot"
+                  style={{ "--d": "#00ABFA" } as CSSProperties}
+                />
+                Experience
+              </span>
+              <h2 className="h32">
+                The journey <span className="fade">so far.</span>
+              </h2>
+            </Reveal>
+            <Reveal delay={0.08} className="head-r">
+              <p className="body16">
+                Product, design and operations across FinTech, climate tech,
+                logistics and high-volume fulfillment — always close to the
+                people doing the work.
+              </p>
+            </Reveal>
+          </div>
+
+          <div className="xp">
+            {timeline.map((entry, i) => (
+              <Reveal key={entry.company + entry.period} delay={0.03 * i}>
+                <div className="xp-row">
+                  <div className="xp-when">
+                    <span className="xp-dot" aria-hidden="true" />
+                    <span>{entry.period}</span>
+                    <small>{entry.location}</small>
+                  </div>
+                  <div className="xp-main">
+                    <h3>{entry.role}</h3>
+                    <p className="xp-co">{entry.company}</p>
+                    <p className="xp-desc">{entry.description}</p>
+                    <ul className="cred-list">
+                      {entry.highlights.map((highlight) => (
+                        <li key={highlight}>
+                          <span className="dot" aria-hidden="true" />
+                          <span>{highlight}</span>
+                        </li>
+                      ))}
+                    </ul>
                   </div>
                 </div>
               </Reveal>
@@ -118,129 +208,143 @@ export default async function AboutPage() {
         </div>
       </section>
 
-      {/* Timeline */}
-      <section className="px-5 py-20 sm:px-6">
-        <div className="mx-auto max-w-[1200px]">
+      <section className="care-sec">
+        <div className="wrap">
           <Reveal>
-            <p className="text-caption font-medium text-fog">Experience</p>
-            <h2 className="text-heading-lg mt-4 text-ink">The journey so far</h2>
-          </Reveal>
-
-          <div className="mt-12 border-l border-cloud pl-8 md:pl-12">
-            {timeline.map((entry, i) => (
-              <Reveal key={entry.company + entry.period} delay={0.03 * i}>
-                <div className="relative pb-14 last:pb-0">
-                  <span className="absolute -left-[37px] top-2 h-3 w-3 rounded-full bg-ember md:-left-[53px]" />
-                  <p className="text-[13px] font-medium text-fog">
-                    {entry.period} · {entry.location}
-                  </p>
-                  <h3 className="text-subheading mt-2 text-ink">
-                    {entry.role}
-                  </h3>
-                  <p className="mt-0.5 text-[14px] font-medium text-iron">
-                    {entry.company}
-                  </p>
-                  <p className="mt-3 max-w-2xl text-[15px] leading-[1.6] text-fog">
-                    {entry.description}
-                  </p>
-                  <ul className="mt-4 max-w-2xl space-y-2">
-                    {entry.highlights.map((h) => (
-                      <li
-                        key={h}
-                        className="flex items-start gap-3 text-[14px] leading-[1.6] text-graphite"
-                      >
-                        <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-ember" />
-                        {h}
-                      </li>
-                    ))}
-                  </ul>
+            <div className="care-card card24">
+              <div>
+                <span className="eyebrow">
+                  <span
+                    className="dot"
+                    style={{ "--d": "#98DB13" } as CSSProperties}
+                  />
+                  What I care about
+                </span>
+                <h2 className="h24">
+                  Products should make the hard thing feel obvious.
+                </h2>
+                <div className="care-chips">
+                  {aboutCare.map((item) => (
+                    <span key={item} className="tag">
+                      {item}
+                    </span>
+                  ))}
                 </div>
-              </Reveal>
-            ))}
+              </div>
+              <div>
+                <p className="body16">
+                  I&apos;m happiest where product strategy, UX and technical
+                  reality meet — translating messy, high-stakes workflows into
+                  interfaces that frontline teams and customers can trust.
+                </p>
+                <p className="body16">
+                  That&apos;s why I stay hands-on: running discovery, writing
+                  PRDs, designing the flow, then using AI-assisted development
+                  to get a working product in front of real users sooner.
+                </p>
+                <div className="me-actions">
+                  <Button href="/work" variant="ghost" small>
+                    See it in the work
+                  </Button>
+                </div>
+              </div>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      <section className="cred-sec">
+        <div className="wrap">
+          <div className="sec-head center-y">
+            <Reveal className="eyebrow-block">
+              <span className="eyebrow">
+                <span
+                  className="dot"
+                  style={{ "--d": "#FA00DD" } as CSSProperties}
+                />
+                Skills &amp; credentials
+              </span>
+              <h2 className="h32">
+                The toolkit <span className="fade">behind the outcomes.</span>
+              </h2>
+            </Reveal>
+            <Reveal delay={0.08} className="head-r">
+              <p className="body16">
+                Tools are only useful when they shorten the distance between a
+                problem and a shipped outcome. These are the ones I reach for.
+              </p>
+            </Reveal>
+          </div>
+
+          <div className="cred-grid">
+            <Reveal className="cred-card wide card24">
+              <h3 className="h24">Skills &amp; tools</h3>
+              <div className="cred-tags">
+                {skills.map((skill) => (
+                  <span key={skill} className="tag">
+                    {skill}
+                  </span>
+                ))}
+              </div>
+            </Reveal>
+
+            <Reveal delay={0.05} className="cred-card card24">
+              <h3 className="h24">Certifications</h3>
+              <ul className="cred-list">
+                {certifications.map((certification) => (
+                  <li key={certification}>
+                    <span className="dot" aria-hidden="true" />
+                    <span>{certification}</span>
+                  </li>
+                ))}
+              </ul>
+            </Reveal>
+
+            <Reveal delay={0.1} className="cred-card card24">
+              <h3 className="h24">Education</h3>
+              <div className="edu-list">
+                {education.map((item) => (
+                  <div key={item.degree} className="edu-item">
+                    <b>{item.degree}</b>
+                    <small>
+                      {item.school}
+                      {item.year ? ` · ${item.year}` : ""}
+                    </small>
+                  </div>
+                ))}
+              </div>
+            </Reveal>
           </div>
         </div>
       </section>
 
-      {/* Skills */}
-      <section className="px-5 py-20 sm:px-6">
-        <div className="mx-auto max-w-[1200px]">
+      <section className="ab-end">
+        <div className="wrap ab-end-inner">
           <Reveal>
-            <p className="text-caption font-medium text-fog">Skills &amp; tools</p>
-            <h2 className="text-heading-lg mt-4 text-ink">What I work with</h2>
+            <span className="eyebrow">
+              <span
+                className="dot"
+                style={{ "--d": "#00ABFA" } as CSSProperties}
+              />
+              Next chapter
+            </span>
           </Reveal>
-
-          <Reveal className="mt-8">
-            <div className="flex flex-wrap gap-2">
-              {skills.map((skill) => (
-                <span
-                  key={skill}
-                  className="rounded-[12px] border border-cloud bg-snow px-3 py-1.5 text-[13px] text-graphite"
-                >
-                  {skill}
-                </span>
-              ))}
-            </div>
+          <Reveal delay={0.05}>
+            <h2>Want the full story — or a partner for the next one?</h2>
           </Reveal>
-        </div>
-      </section>
-
-      {/* Certifications + Education */}
-      <section className="px-5 py-10 sm:px-6">
-        <div className="mx-auto grid max-w-[1200px] gap-8 md:grid-cols-2">
-          <Reveal>
-            <div className="h-full rounded-[36px] border border-cloud bg-snow p-8">
-              <p className="text-caption font-medium text-fog">Certifications</p>
-              <ul className="mt-6 space-y-4">
-                {certifications.map((c) => (
-                  <li
-                    key={c}
-                    className="flex items-start gap-3 text-[15px] text-graphite"
-                  >
-                    <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-ember" />
-                    {c}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </Reveal>
-
           <Reveal delay={0.1}>
-            <div className="h-full rounded-[36px] border border-cloud bg-snow p-8">
-              <p className="text-caption font-medium text-fog">Education</p>
-              <ul className="mt-6 space-y-5">
-                {education.map((e) => (
-                  <li key={e.degree} className="rounded-[24px] bg-paper p-5">
-                    <p className="text-subheading text-ink">{e.degree}</p>
-                    <p className="mt-1 text-[13px] font-medium text-fog">
-                      {e.school}
-                      {e.year && ` · ${e.year}`}
-                    </p>
-                  </li>
-                ))}
-              </ul>
-            </div>
+            <p>
+              I&apos;m open to Product Manager, Technical PM and AI PM roles, as
+              well as selective freelance product and design engagements.
+            </p>
           </Reveal>
-        </div>
-      </section>
-
-      {/* Testimonial (dark block) */}
-      <section className="px-5 py-20 sm:px-6">
-        <div className="mx-auto max-w-[1200px]">
-          <Reveal>
-            <div className="rounded-[36px] bg-slate p-8 text-center md:p-16">
-              <span className="inline-flex rounded-[12px] bg-ember px-2 py-0.5 text-[12px] font-medium text-snow">
-                Client feedback
-              </span>
-              <blockquote className="mx-auto mt-8 max-w-3xl">
-                <p className="text-heading text-snow">
-                  &ldquo;Our new website increased our users&apos; confidence
-                  in our new product and led to high conversions.&rdquo;
-                </p>
-                <footer className="mt-6 text-[14px] font-medium text-white/60">
-                  Gavin Pringle — CEO &amp; Founder, JAKAPA
-                </footer>
-              </blockquote>
-            </div>
+          <Reveal delay={0.15} className="page-actions">
+            <Button href={profile.calendly} external>
+              Book a 30-min call
+            </Button>
+            <Button href="/contact" variant="ghost">
+              Send a message
+            </Button>
           </Reveal>
         </div>
       </section>

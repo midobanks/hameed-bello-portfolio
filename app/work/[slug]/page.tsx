@@ -1,10 +1,14 @@
 import type { Metadata } from "next";
+import type { CSSProperties } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { getCaseStudies } from "@/lib/repository";
-import { ArrowIcon } from "@/components/ArrowIcon";
-import { Reveal } from "@/components/Reveal";
+import { Button } from "@/components/site/Button";
+import { CaseProgress } from "@/components/site/CaseProgress";
+import { Icon } from "@/components/site/Icon";
+import { Reveal } from "@/components/site/Reveal";
+import { ShareButton } from "@/components/site/ShareButton";
 
 export const revalidate = 60;
 
@@ -25,6 +29,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: study.title,
     description: study.tagline,
+    openGraph: {
+      title: `${study.title} — Hameed Bello`,
+      description: study.tagline,
+      images: study.cover ? [study.cover] : undefined,
+    },
   };
 }
 
@@ -34,144 +43,142 @@ export default async function CaseStudyPage({ params }: Props) {
   const study = studies.find((c) => c.slug === slug);
   if (!study) notFound();
 
+  if (!study.hasDetail) {
+    if (study.href) redirect(study.href);
+    notFound();
+  }
+
   const all = studies.filter((c) => c.hasDetail);
   const currentIndex = all.findIndex((c) => c.slug === slug);
-  const next = all[(currentIndex + 1) % all.length];
+  const next = all[(currentIndex + 1) % all.length] ?? study;
+
+  const meta = [
+    { label: "Client", value: study.company },
+    { label: "Role", value: study.role },
+    { label: "Industry", value: study.industry },
+    { label: "Year", value: study.year },
+    { label: "Timeline", value: study.duration },
+    { label: "Stack", value: study.tools.join(", ") },
+  ];
+
+  const accent = study.accent ? "#FA00DD" : "#00ABFA";
 
   return (
     <>
-      <article className="px-5 pb-10 pt-12 sm:px-6 md:pt-16">
-        <div className="mx-auto max-w-[1000px]">
-          <Reveal>
-            <Link
-              href="/work"
-              className="group inline-flex items-center gap-2 text-[14px] text-fog transition-colors hover:text-ink"
-            >
-              <ArrowIcon className="h-3 w-3 rotate-180 text-fog transition-transform group-hover:-translate-x-1 group-hover:translate-y-0" />
-              Back to work
-            </Link>
-          </Reveal>
-
-          <Reveal delay={0.05}>
-            <div className="mt-10 flex flex-wrap items-center gap-2">
-              <span className="rounded-[12px] border border-cloud bg-snow px-2 py-0.5 text-[13px] text-graphite">
-                {study.industry}
-              </span>
-              <span className="rounded-[12px] bg-paper px-2 py-0.5 text-[13px] text-iron">
-                {study.type}
-              </span>
-              {study.accent && (
-                <span className="rounded-[12px] bg-ember px-2 py-0.5 text-[12px] font-medium text-snow">
-                  Featured
-                </span>
-              )}
-            </div>
-            <h1 className="text-heading-lg mt-5 text-ink">{study.title}</h1>
-            <p className="mt-4 max-w-2xl text-body-lg text-fog">
-              {study.tagline}
-            </p>
-          </Reveal>
-
-          {study.cover && (
-            <Reveal delay={0.1} className="mt-10">
-              <div className="overflow-hidden rounded-[36px] border border-cloud bg-snow p-3">
-                <div className="relative aspect-[16/10] overflow-hidden rounded-[28px]">
-                  <Image
-                    src={study.cover}
-                    alt={`${study.title} case study cover`}
-                    fill
-                    priority
-                    className="object-cover"
+      <CaseProgress />
+      <article className="case-page">
+        <div className="cs">
+          <div className="cs-wrap">
+            <div className="cs-hero">
+              <Reveal>
+                <nav className="crumbs" aria-label="Breadcrumb">
+                  <Link href="/">Home</Link>
+                  <i aria-hidden="true">/</i>
+                  <Link href="/work">Work</Link>
+                  <i aria-hidden="true">/</i>
+                  <span>{study.title}</span>
+                </nav>
+              </Reveal>
+              <Reveal delay={0.04}>
+                <span className="eyebrow">
+                  <span
+                    className="dot"
+                    style={{ "--d": accent } as CSSProperties}
                   />
+                  {study.type}
+                </span>
+                <h1 className="cs-title">{study.title}</h1>
+                <p className="cs-sub">{study.tagline}</p>
+                <div className="cs-actions">
+                  <ShareButton
+                    title={study.title}
+                    text={study.tagline}
+                    image={study.cover}
+                  />
+                  <Button href="/contact" variant="ghost">
+                    Discuss a similar challenge
+                  </Button>
                 </div>
-              </div>
-            </Reveal>
-          )}
-
-          <Reveal delay={0.05}>
-            <dl className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
-              {[
-                { label: "Company", value: study.company },
-                { label: "Role", value: study.role },
-                { label: "Year", value: study.year },
-                { label: "Duration", value: study.duration },
-                { label: "Tools", value: study.tools.join(", ") },
-              ].map((item) => (
-                <div
-                  key={item.label}
-                  className="rounded-[24px] border border-cloud bg-snow p-5"
-                >
-                  <dt className="text-caption font-medium text-fog">
-                    {item.label}
-                  </dt>
-                  <dd className="mt-2 text-[14px] leading-[1.5] text-graphite">
-                    {item.value}
-                  </dd>
-                </div>
-              ))}
-            </dl>
-          </Reveal>
-
-          <Reveal delay={0.05}>
-            <div className="mt-12 max-w-2xl">
-              <p className="text-caption font-medium text-fog">Summary</p>
-              <p className="text-body-lg mt-3 text-graphite">{study.summary}</p>
+              </Reveal>
             </div>
-          </Reveal>
+          </div>
 
-          {study.sections?.map((section) => (
-            <Reveal key={section.heading} className="mt-16">
-              <div className="max-w-2xl">
-                <h2 className="text-heading-sm text-ink">{section.heading}</h2>
-                {section.paragraphs.map((p) => (
-                  <p key={p} className="text-body-lg mt-5 text-fog">
-                    {p}
-                  </p>
-                ))}
-                {section.bullets && (
-                  <ul className="mt-6 space-y-3">
-                    {section.bullets.map((b) => (
-                      <li
-                        key={b}
-                        className="flex items-start gap-3 text-[15px] leading-[1.6] text-graphite"
-                      >
-                        <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-ember" />
-                        {b}
-                      </li>
-                    ))}
-                  </ul>
-                )}
-                {section.metric && (
-                  <div className="mt-10 rounded-[36px] bg-slate p-8">
-                    <span className="inline-flex rounded-[12px] bg-ember px-2 py-0.5 text-[12px] font-medium text-snow">
-                      Outcome
-                    </span>
-                    <div className="mt-5 text-[40px] font-semibold leading-none tracking-tight text-snow md:text-[56px]">
-                      {section.metric.value}
-                    </div>
-                    <p className="mt-3 max-w-md text-[15px] leading-[1.6] text-white/60">
-                      {section.metric.label}
-                    </p>
-                  </div>
-                )}
-              </div>
+          {study.cover ? (
+            <Reveal>
+              <figure className="cs-cover">
+                <Image
+                  src={study.cover}
+                  alt={`${study.title} case study cover`}
+                  fill
+                  priority
+                  sizes="(max-width: 900px) 100vw, 1320px"
+                />
+              </figure>
             </Reveal>
-          ))}
+          ) : null}
 
-          <Reveal className="mt-16">
-            <Link
-              href={`/work/${next.slug}`}
-              className="group flex items-center justify-between rounded-[36px] border border-cloud bg-snow p-7 transition-colors hover:border-iron md:p-8"
-            >
-              <div>
-                <p className="text-caption font-medium text-fog">
-                  Next case study
-                </p>
-                <p className="text-subheading mt-2 text-ink">{next.title}</p>
-              </div>
-              <ArrowIcon className="h-6 w-6 shrink-0 text-ink transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
-            </Link>
-          </Reveal>
+          <div className="cs-wrap">
+            <Reveal>
+              <p className="cs-summary">{study.summary}</p>
+            </Reveal>
+
+            <Reveal delay={0.05}>
+              <dl className="cs-meta">
+                {meta.map((item) => (
+                  <div key={item.label}>
+                    <dt>{item.label}</dt>
+                    <dd>{item.value}</dd>
+                  </div>
+                ))}
+              </dl>
+            </Reveal>
+
+            {study.sections?.map((section, i) => (
+              <Reveal key={section.heading} className="cs-sec">
+                <div className="cs-sec-k">
+                  <span>
+                    {String(i + 1).padStart(2, "0")} — {study.type}
+                  </span>
+                  <h2>{section.heading}</h2>
+                </div>
+                <div className="cs-sec-main">
+                  {section.paragraphs.map((paragraph) => (
+                    <p key={paragraph} className="cs-p">
+                      {paragraph}
+                    </p>
+                  ))}
+                  {section.bullets?.length ? (
+                    <ul className="cs-bullets">
+                      {section.bullets.map((bullet) => (
+                        <li key={bullet}>{bullet}</li>
+                      ))}
+                    </ul>
+                  ) : null}
+                  {section.metric ? (
+                    <div className="cs-metric">
+                      <strong>{section.metric.value}</strong>
+                      <span>{section.metric.label}</span>
+                    </div>
+                  ) : null}
+                </div>
+              </Reveal>
+            ))}
+
+            <Reveal>
+              <Link href={`/work/${next.slug}`} className="cs-next">
+                <div>
+                  <span className="cs-next-k">Next case study</span>
+                  <h2>{next.title}</h2>
+                </div>
+                <span className="cs-next-a">
+                  Read case study
+                  <span className="circ" aria-hidden="true">
+                    <Icon name="arrow-right" />
+                  </span>
+                </span>
+              </Link>
+            </Reveal>
+          </div>
         </div>
       </article>
     </>

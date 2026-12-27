@@ -18,7 +18,6 @@ const adapter = new PrismaPg(process.env.DATABASE_URL ?? "");
 const prisma = new PrismaClient({ adapter });
 
 async function main() {
-  await prisma.contactMessage.deleteMany();
   await prisma.caseStudySection.deleteMany();
   await prisma.caseStudy.deleteMany();
   await prisma.service.deleteMany();

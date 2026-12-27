@@ -377,49 +377,50 @@ export const caseStudies: CaseStudy[] = [
 export const services: Service[] = [
   {
     index: "01",
-    title: "Product Development",
+    title: "Product Strategy & Discovery",
     description:
-      "I conduct product development by first defining the product vision and strategy aligned with business goals.",
+      "I turn ambiguous business goals into a clear product direction — who it's for, what to build first and how we'll know it worked. Discovery is grounded in real users and frontline operations, not assumptions.",
     points: [
-      "User-centered design thinking",
-      "Agile development methodologies (Scrum, Kanban)",
-      "Cross-functional collaboration",
-      "Product roadmap development and prioritisation",
+      "Discovery interviews & research synthesis",
+      "Vision, roadmap & prioritisation",
+      "PRDs, user stories & acceptance criteria",
+      "0→1 MVP scoping & validation",
     ],
   },
   {
     index: "02",
-    title: "UX/UI Expertise",
+    title: "UX & Product Design",
     description:
-      "With 4+ years as a product and UX designer, I prioritise UX and deliver products that are intuitive, user-friendly and exceed customer expectations. Extensive research, testing and feedback sit at the core.",
+      "I design the flow before the surface. That means mapping the journey, removing friction and prototyping in Figma until the experience feels obvious — with accessible, reusable UI ready for engineering.",
     points: [
-      "User research and analysis (interviews, surveys)",
-      "Wireframing and prototyping (Miro, Figma, Webflow)",
-      "Interaction design and usability principles",
-      "Accessibility guidelines and best practices (WCAG 2.2 AA)",
+      "User flows, journey maps & IA",
+      "Wireframes, UI & clickable prototypes",
+      "Design systems & component libraries",
+      "Usability testing & WCAG 2.2 AA",
     ],
   },
   {
     index: "03",
-    title: "Communication & Stakeholder Management",
+    title: "AI-Native Building",
     description:
-      "Evidenced by my work at Conxai Technologies GmbH, where I developed and presented high-fidelity interactive prototypes as POCs and MVPs to clients and teams — driving an 82% adoption rate of front-end solutions.",
+      "I don't stop at the spec. With Node.js, Prisma, PostgreSQL and AI-assisted development in Claude and Antigravity, I build working products and internal tools — so teams can test real software sooner.",
     points: [
-      "Effective communication with technical and non-technical stakeholders",
-      "Presentation and storytelling skills (pitching product ideas)",
-      "Translating complex technical concepts into usable experiences",
+      "0→1 web apps & MVP builds",
+      "AI-assisted development & prompt engineering",
+      "API design, data modelling & integrations",
+      "Internal tools & workflow automation",
     ],
   },
   {
     index: "04",
-    title: "Data-Driven Decision Making",
+    title: "Delivery & Operations",
     description:
-      "I work with product metrics, numbers and hard facts — not guesses. It helps me figure out what's working and what needs to improve, leading to products people enjoy using.",
+      "I keep delivery grounded in how work actually gets done. From sprint planning to rollout and measurement, I align stakeholders, track the metrics that matter and improve the process as we go.",
     points: [
-      "Data analysis and interpretation (metrics, user behaviour)",
-      "A/B testing and experimentation design",
-      "Quantitative and qualitative research methods",
-      "Data visualisation",
+      "Agile delivery with Scrum & Kanban",
+      "Stakeholder alignment & communication",
+      "Metrics, experimentation & rollout",
+      "Process mapping & operational optimisation",
     ],
   },
 ];
@@ -647,9 +648,9 @@ export const profile: Profile = {
   linkedin: "https://www.linkedin.com/in/bholamide/",
   medium: "https://medium.com/@bholamide/",
   bio: [
-    "I'm a Product Manager with over 4 years of combined product and design experience. I have hands-on experience building products with no-code and low-code software, designing AI solutions, and a genuine knack for process optimisation.",
-    "I optimize like it's a sport and I've helped launch killer products. If there's a way to make it better or faster, I'll find it — and then simplify it. I see problems and turn them into solutions.",
-    "I'm a lifelong learner, an avid reader, a UX expert and a change maker — constantly seeking out new ways to innovate and lead impactful projects.",
+    "I'm a Product Manager and Designer with 4+ years turning complex, high-stakes workflows into products people actually use. I've worked across fintech, climate tech, logistics and high-volume fulfillment — from 0→1 startups to frontline operations at Amazon, DHL and Picnic.",
+    "My approach is simple: get close to the real problem, frame it clearly, then move fast from PRD and prototype to a working product. I use AI-native workflows to build and test ideas myself, which means fewer handoffs, clearer decisions and faster learning.",
+    "Whether it's a scrappy 0→1 build or an under-performing internal tool, I like owning the full arc — discovery, strategy, UX, delivery and the metrics that prove it worked.",
   ],
 };
 
