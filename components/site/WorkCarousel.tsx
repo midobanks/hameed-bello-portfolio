@@ -12,6 +12,7 @@ import {
   type PointerEvent as ReactPointerEvent,
 } from "react";
 import type { CaseStudy } from "@/lib/types";
+import { coverArt } from "@/lib/media";
 import { Button } from "./Button";
 import { Icon } from "./Icon";
 import { Reveal } from "./Reveal";
@@ -229,7 +230,7 @@ export function WorkCarousel({ studies }: { studies: CaseStudy[] }) {
               >
                 {study.cover ? (
                   <Image
-                    src={study.cover}
+                    src={coverArt(study.cover) ?? study.cover}
                     alt={`${study.title} cover`}
                     fill
                     sizes="(max-width: 900px) 100vw, 816px"

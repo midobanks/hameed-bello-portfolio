@@ -2,6 +2,7 @@ import sharp from "sharp";
 import { existsSync, mkdirSync, statSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { workArtSvg } from "./work-art.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "../");
@@ -180,8 +181,15 @@ function motif(slug) {
   }
 }
 
-function coverSvg({ slug, index, title, sub, accent }) {
+function coverSvg({ slug, index, title, sub, accent, labels = true }) {
   const fs = title.length > 20 ? 44 : title.length > 14 ? 54 : 64;
+  const footer = labels
+    ? `<rect x="80" y="728" width="250" height="120" rx="60" fill="${SNOW}" stroke="${CLOUD}" stroke-width="1.5"/>
+  <rect x="104" y="752" width="130" height="24" rx="12" fill="${MIST}"/>
+  <rect x="104" y="794" width="96" height="24" rx="12" fill="${EMBER}"/>
+  <text x="80" y="896" font-family="${FONT}" font-size="${fs}" font-weight="700" fill="${OBSIDIAN}" letter-spacing="-1">${esc(title)}</text>
+  <text x="80" y="962" font-family="${FONT}" font-size="24" font-weight="500" fill="${FOG}" letter-spacing="0">${esc(sub)}</text>`
+    : "";
   return `${frame(1600, 1000)}
   <defs>
     <radialGradient id="bg" cx="${accent ? 20 : 82}%" cy="12%" r="115%">
@@ -201,11 +209,7 @@ function coverSvg({ slug, index, title, sub, accent }) {
   <g transform="translate(1150,470) scale(1.05)">${motif(slug)}</g>
   <rect x="80" y="80" width="46" height="46" fill="${accent ? MAGENTA : EMBER}"/>
   <rect x="${1600 - 126}" y="80" width="46" height="46" fill="${OBSIDIAN}"/>
-  <rect x="80" y="728" width="250" height="120" rx="60" fill="${SNOW}" stroke="${CLOUD}" stroke-width="1.5"/>
-  <rect x="104" y="752" width="130" height="24" rx="12" fill="${MIST}"/>
-  <rect x="104" y="794" width="96" height="24" rx="12" fill="${EMBER}"/>
-  <text x="80" y="${896}" font-family="${FONT}" font-size="${fs}" font-weight="700" fill="${OBSIDIAN}" letter-spacing="-1">${esc(title)}</text>
-  <text x="80" y="962" font-family="${FONT}" font-size="24" font-weight="500" fill="${FOG}" letter-spacing="0">${esc(sub)}</text>
+  ${footer}
 </svg>`;
 }
 
@@ -1432,6 +1436,7 @@ async function main() {
   console.log("Case study covers...");
   for (const c of covers) {
     await rasterize(coverSvg(c), path.join(PUBLIC, "images", "covers", `${c.slug}.png`), 1600, 1000);
+    await rasterize(workArtSvg(c), path.join(PUBLIC, "images", "covers", "art", `${c.slug}.png`), 1600, 1000);
   }
 
   console.log("Service illustrations...");

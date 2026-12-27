@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { CaseStudy } from "@/lib/types";
+import { coverArt } from "@/lib/media";
 import { Icon } from "./Icon";
 
 export function WorkIndex({ studies }: { studies: CaseStudy[] }) {
@@ -19,7 +20,7 @@ export function WorkIndex({ studies }: { studies: CaseStudy[] }) {
             <div className="wcard-img">
               {study.cover ? (
                 <Image
-                  src={study.cover}
+                  src={coverArt(study.cover) ?? study.cover}
                   alt={`${study.title} cover`}
                   fill
                   sizes="(max-width: 767px) 100vw, 540px"

@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { getCaseStudies } from "@/lib/repository";
+import { coverArt } from "@/lib/media";
 import { Button } from "@/components/site/Button";
 import { CaseProgress } from "@/components/site/CaseProgress";
 import { Icon } from "@/components/site/Icon";
@@ -107,7 +108,7 @@ export default async function CaseStudyPage({ params }: Props) {
             <Reveal>
               <figure className="cs-cover">
                 <Image
-                  src={study.cover}
+                  src={coverArt(study.cover) ?? study.cover}
                   alt={`${study.title} case study cover`}
                   fill
                   priority
