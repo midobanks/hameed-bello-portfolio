@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 import { navLinks } from "@/lib/site";
 import { Button } from "./Button";
 import { Icon } from "./Icon";
+import { SnowToggle } from "./SnowToggle";
 
 function isActive(href: string, pathname: string) {
   if (href === "/about") return pathname === "/about";
@@ -99,20 +100,23 @@ export function Navbar() {
         </nav>
 
         <div className="nav-r">
-          <button
-            type="button"
-            className="theme"
-            onClick={toggleTheme}
-            aria-label="Toggle light and dark mode"
-            title="Toggle light / dark"
-          >
-            <span className="sun" aria-hidden="true">
-              <Icon name="sun" />
-            </span>
-            <span className="moon" aria-hidden="true">
-              <Icon name="moon" />
-            </span>
-          </button>
+          <div className="nav-tools">
+            <button
+              type="button"
+              className="theme"
+              onClick={toggleTheme}
+              aria-label="Toggle light and dark mode"
+              title="Toggle light / dark"
+            >
+              <span className="sun" aria-hidden="true">
+                <Icon name="sun" />
+              </span>
+              <span className="moon" aria-hidden="true">
+                <Icon name="moon" />
+              </span>
+            </button>
+            <SnowToggle />
+          </div>
           <Button href="/#contact" className="nav-cta">
             Let&apos;s talk
           </Button>

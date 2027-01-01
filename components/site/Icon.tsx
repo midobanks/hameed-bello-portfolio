@@ -18,7 +18,8 @@ export type IconName =
   | "layers"
   | "doc"
   | "tool"
-  | "eye";
+  | "eye"
+  | "snow";
 
 const paths: Record<IconName, React.ReactNode> = {
   "arrow-right": <path d="M4.5 12h15M13 5.5l6.5 6.5L13 18.5" />,
@@ -92,6 +93,12 @@ const paths: Record<IconName, React.ReactNode> = {
     <>
       <path d="M2.8 12S6.2 5.8 12 5.8 21.2 12 21.2 12 17.8 18.2 12 18.2 2.8 12 2.8 12Z" />
       <circle cx="12" cy="12" r="2.9" />
+    </>
+  ),
+  snow: (
+    <>
+      <path d="M12 2.8v18.4M4.1 7.4l15.8 9.2M19.9 7.4 4.1 16.6" />
+      <path d="m9.7 4 2.3 2.1 2.3-2.1M9.7 20l2.3-2.1 2.3 2.1M4.4 10.2l3-1-.7-3.1M19.6 13.8l-3 1 .7 3.1M4.4 13.8l3 .9-.7 3.2M19.6 10.2l-3-.9.7-3.2" />
     </>
   ),
 };
